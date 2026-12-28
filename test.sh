@@ -7,11 +7,11 @@ snapshot() {
   k rollout status "$d" --timeout=240s
   pod=$(k get pods -l app=spring-boot-demo -o json | jq -er '[.items[]|select(.metadata.deletionTimestamp==null and .status.containerStatuses[0].ready==true)] | last.metadata.name')
   k get pod "$pod" -o jsonpath='{.status.containerStatuses[0].imageID}' > "captures/$1.id"
-  k port-forward "pod/$pod" 8080:8080 >/tmp/tp18-port.log 2>&1 &
+  kubectl -n tp18 port-forward "pod/$pod" 18080:8080 >/tmp/tp18-port.log 2>&1 &
   pid=$!
-  curl -fsS --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/hello > "captures/$1.json"
+  curl -fsS --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:18080/hello > "captures/$1.json"
   jq -e --arg msg "$2" --arg env "$3" 'select(.message==$msg and .environment==$env and .database=="demo" and .source=="/config/application.properties" and length==4)' "captures/$1.json"
-  google-chrome --headless --no-sandbox --window-size=1200,210 --screenshot="captures/$1.png" http://127.0.0.1:8080/hello
+  google-chrome --headless --no-sandbox --window-size=1200,210 --screenshot="captures/$1.png" http://127.0.0.1:18080/hello
   kill "$pid"
   wait "$pid" || true
 }
@@ -33,3 +33,4 @@ test -s captures/avant.id
 cmp captures/avant.id captures/apres.id
 echo "Même image, nouveau Pod : $initial -> $pod"
 k get pods,svc
+
