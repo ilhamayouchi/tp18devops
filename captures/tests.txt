@@ -1,0 +1,53 @@
+NAME              DATA   AGE
+app-config        2      24s
+app-config-file   2      24s
+app-properties    1      24s
+secret/db-credentials
+secret/db-credentials-yaml
+secret/mysql-root
+application.properties
+deployment.apps/spring-boot-demo patched
+Waiting for deployment "spring-boot-demo" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "spring-boot-demo" rollout to finish: 1 old replicas are pending termination...
+deployment "spring-boot-demo" successfully rolled out
+{
+  "message": "Bonjour depuis fichier ConfigMap!",
+  "environment": "production",
+  "source": "/config/application.properties",
+  "database": "demo"
+}
+deployment.apps/spring-boot-demo configured
+Waiting for deployment "spring-boot-demo" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "spring-boot-demo" rollout to finish: 1 old replicas are pending termination...
+deployment "spring-boot-demo" successfully rolled out
+{
+  "message": "Bonjour depuis ConfigMap YAML!",
+  "environment": "staging",
+  "source": "/config/application.properties",
+  "database": "demo"
+}
+configmap/app-config-file patched
+deployment "spring-boot-demo" successfully rolled out
+{
+  "message": "Bonjour depuis ConfigMap YAML!",
+  "environment": "staging",
+  "source": "/config/application.properties",
+  "database": "demo"
+}
+deployment.apps/spring-boot-demo restarted
+Waiting for deployment "spring-boot-demo" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "spring-boot-demo" rollout to finish: 1 old replicas are pending termination...
+deployment "spring-boot-demo" successfully rolled out
+{
+  "message": "Bonjour sans reconstruction!",
+  "environment": "staging",
+  "source": "/config/application.properties",
+  "database": "demo"
+}
+Même image, nouveau Pod : spring-boot-demo-5f9d45c844-b8p4x -> spring-boot-demo-66468ddf67-f5k6w
+NAME                                    READY   STATUS    RESTARTS   AGE
+pod/mysql-679759b4b9-d2szg              1/1     Running   0          54s
+pod/spring-boot-demo-66468ddf67-f5k6w   1/1     Running   0          7s
+
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/mysql-service   ClusterIP   10.100.184.121   <none>        3306/TCP   54s

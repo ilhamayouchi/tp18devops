@@ -1,0 +1,1 @@
+{"message":"Bonjour depuis ConfigMap YAML!","environment":"staging","source":"/config/application.properties","database":"demo"}

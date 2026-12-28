@@ -1,0 +1,1 @@
+{"message":"Bonjour depuis fichier ConfigMap!","environment":"production","source":"/config/application.properties","database":"demo"}
